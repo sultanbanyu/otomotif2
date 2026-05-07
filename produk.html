@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>AutoX - Produk</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h1>AutoX</h1>
+    <div>
+        <a href="index.html">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="pemesanan.html">Pemesanan</a>
+    </div>
+</nav>
+
+<section>
+    <h2>Produk Mobil & Motor</h2>
+
+    <div class="card-container">
+
+        <!-- MOBIL -->
+        <div class="card" onclick="showProduct('avanza')">
+            <h3>Avanza</h3>
+            <p>Rp 250 Juta</p>
+        </div>
+
+        <div class="card" onclick="showProduct('civic')">
+            <h3>Civic</h3>
+            <p>Rp 600 Juta</p>
+        </div>
+
+        <div class="card" onclick="showProduct('pajero')">
+            <h3>Pajero</h3>
+            <p>Rp 750 Juta</p>
+        </div>
+
+        <!-- MOTOR -->
+        <div class="card" onclick="showProduct('vario')">
+            <h3>Vario</h3>
+            <p>Rp 25 Juta</p>
+        </div>
+
+        <div class="card" onclick="showProduct('nmax')">
+            <h3>NMAX</h3>
+            <p>Rp 35 Juta</p>
+        </div>
+
+        <div class="card" onclick="showProduct('ninja')">
+            <h3>Ninja 250</h3>
+            <p>Rp 70 Juta</p>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>peralatan</h2>
+
+    <div class="card-container">
+
+         <div class="card">
+             <h3>Dongkrak</h3>
+             <p>Rp 500 Ribu</p>
+        </div>
+
+        <div class="card">
+            <h3>Kunci Inggris</h3>
+            <p>Rp 150 Ribu</p>
+        </div>
+
+        <div class="card">
+            <h3>Kompressor</h3>
+            <p>Rp 2 Juta</p>
+        </div>
+
+    </div>
+</section>
+
+
+    
+
+    
+
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <span class="close" onclick="closePopup()">X</span>
+
+        <img id="img" width="100%">
+
+        <h3 id="title"></h3>
+
+        <p id="desc"></p>
+    </div>
+</div>
+
+
+
+<script>
+function showProduct(type){
+
+    let img, title, desc;
+
+    // MOBIL
+    if(type=="avanza"){
+        img="https://upload.wikimedia.org/wikipedia/commons/6/6b/Toyota_Avanza.jpg";
+        title="Toyota Avanza";
+        desc="Mobil keluarga hemat dan nyaman.";
+    }
+
+    if(type=="civic"){
+        img="https://upload.wikimedia.org/wikipedia/commons/3/3c/Honda_Civic.jpg";
+        title="Honda Civic";
+        desc="Sedan sporty modern.";
+    }
+
+    if(type=="pajero"){
+        img="https://upload.wikimedia.org/wikipedia/commons/8/8c/Mitsubishi_Pajero_Sport.jpg";
+        title="Mitsubishi Pajero";
+        desc="SUV tangguh semua medan.";
+    }
+
+    // MOTOR
+    if(type=="vario"){
+        img="https://upload.wikimedia.org/wikipedia/commons/7/7e/Honda_Vario.jpg";
+        title="Honda Vario";
+        desc="Motor irit dan nyaman.";
+    }
+
+    if(type=="nmax"){
+        img="https://upload.wikimedia.org/wikipedia/commons/3/3d/Yamaha_NMAX.jpg";
+        title="Yamaha NMAX";
+        desc="Skutik premium nyaman.";
+    }
+
+    if(type=="ninja"){
+        img="https://upload.wikimedia.org/wikipedia/commons/9/9f/Kawasaki_Ninja_250.jpg";
+        title="Kawasaki Ninja 250";
+        desc="Motor sport cepat dan agresif.";
+    }
+
+    document.getElementById("img").src = img;
+    document.getElementById("title").innerText = title;
+    document.getElementById("desc").innerText = desc;
+
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>

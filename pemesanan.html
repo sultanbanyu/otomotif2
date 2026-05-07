@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoX - Pemesanan</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>AutoX</h1>
+
+    <div>
+        <a href="index.html">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="kontak.html">Kontak</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="pemesanan.html">Pemesanan</a>
+    </div>
+</nav>
+
+<!-- FORM PEMESANAN -->
+<section class="content">
+
+    <h2>Form Pemesanan</h2>
+
+    <div class="form-box">
+
+        <form onsubmit="pesan(event)">
+
+            <!-- NAMA -->
+            <label>Nama</label>
+            <input type="text" placeholder="Masukkan nama">
+
+            <!-- GMAIL -->
+            <label>Gmail</label>
+            <input type="email" placeholder="Masukkan gmail">
+
+            <!-- PILIH UNIT -->
+            <label>Pilih Unit</label>
+
+            <select id="unit" onchange="showPrice()">
+
+                <option value="">-- Pilih Unit --</option>
+
+                <option value="Rp 250 Juta">
+                    Avanza
+                </option>
+
+                <option value="Rp 600 Juta">
+                    Civic
+                </option>
+
+                <option value="Rp 750 Juta">
+                    Pajero
+                </option>
+
+                <option value="Rp 25 Juta">
+                    Vario
+                </option>
+
+                <option value="Rp 35 Juta">
+                    NMAX
+                </option>
+
+                <option value="Rp 70 Juta">
+                    Ninja 250
+                </option>
+
+            </select>
+
+            <!-- HARGA -->
+            <h3 id="harga"></h3>
+
+            <!-- BUTTON -->
+            <button type="submit">
+                Pesan Sekarang
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- SCRIPT -->
+<script>
+
+function showPrice(){
+
+    let unit =
+    document.getElementById("unit");
+
+    let harga = unit.value;
+
+    document.getElementById("harga").innerText =
+    "Harga Kendaraan: " + harga;
+}
+
+function pesan(event){
+
+    event.preventDefault();
+
+    alert(
+    "Selamat anda telah membeli unit tersebut semoga berkah"
+    );
+}
+
+</script>
+
+</body>
+</html>
